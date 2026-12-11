@@ -11,6 +11,8 @@ Common theme problems I find on Shopify stores, how to spot them, and how to fix
 {% render 'old-app-snippet' %}
 ```
 
+Before you delete anything, download a backup of the theme. Never remove `{{ content_for_header }}` or code you do not understand. If you are not sure, check the app's removal guide or ask the app's support.
+
 ## 2. Page jumps while loading (layout shift)
 **How to spot it:** PageSpeed Insights reports a high CLS score, and images appear without reserved space.
 
@@ -19,6 +21,8 @@ Common theme problems I find on Shopify stores, how to spot them, and how to fix
 ```liquid
 {{ image | image_url: width: 800 | image_tag }}
 ```
+
+Banners, popups and app widgets that load late can also cause shifts. Give them a fixed space in the layout.
 
 ## 3. The same library loads more than once
 **How to spot it:** open DevTools, go to the Network tab, and look for several jQuery files. You can also search the theme code for "jquery".
@@ -51,6 +55,8 @@ Test afterwards. Inline scripts that depend on that file can break.
 {% endschema %}
 ```
 
+This applies to Online Store 2.0 themes that use JSON templates. A section file can have only one `{% schema %}` tag.
+
 ## 6. A feature stops working (menu, cart, slider)
 **How to spot it:** open DevTools, go to the Console tab, and look for red errors.
 
@@ -60,6 +66,8 @@ Test afterwards. Inline scripts that depend on that file can break.
 1. Duplicate your live theme
 2. Fix on the copy
 3. Test, then publish only when you approve
+
+Every theme is different. Shopify can change how themes work, so check the current Shopify developer docs before you apply a fix.
 
 ## Need help?
 Have one of these problems? [Message me on Upwork](https://www.upwork.com/freelancers/~0146d6116bf5ce755f) and send your store link.
